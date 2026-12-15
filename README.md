@@ -6,7 +6,7 @@ so you can generate images, videos, audio, upscales, voice changes and multi-sho
 
 | Install name | Display name | MCP server | Version |
 | --- | --- | --- | --- |
-| `seedancetv` | Seedance | `https://www.seedance.tv/mcp` | `2.0.0` |
+| `seedancetv` | Seedance | `https://www.seedance.tv/mcp` | `2.0.1` |
 
 The plugin connects to a remote Streamable HTTP MCP server over OAuth 2.1 (CIMD / Dynamic Client Registration + PKCE).
 It holds no client ID, API keys or local server: every user signs in with their own Seedance account.

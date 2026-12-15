@@ -1,6 +1,6 @@
 {
   "name": "seedancetv",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Generate images, videos, audio, upscales and multi-shot edits with Seedance from Codex.",
   "author": {
     "name": "Seedance",
