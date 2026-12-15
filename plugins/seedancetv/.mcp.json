@@ -3,6 +3,7 @@
     "seedancetv": {
       "type": "http",
       "url": "https://www.seedance.tv/mcp",
+      "oauth_resource": "https://www.seedance.tv/mcp",
       "tool_timeout_sec": 300
     }
   }

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Seedance"
+  short_description: "Generate images, videos, audio and edits with Seedance"
+  default_prompt: "Use $seedancetv to discover models, quote credit costs, and generate or edit images, videos and audio."
+policy:
+  allow_implicit_invocation: true

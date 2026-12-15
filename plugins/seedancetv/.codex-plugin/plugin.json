@@ -1,29 +1,50 @@
 {
   "name": "seedancetv",
-  "version": "1.0.0",
-  "description": "Make images, videos, music and edits with Seedance from Codex.",
+  "version": "2.0.0",
+  "description": "Generate images, videos, audio, upscales and multi-shot edits with Seedance from Codex.",
   "author": {
     "name": "Seedance",
+    "email": "support@seedance.tv",
     "url": "https://www.seedance.tv"
   },
   "homepage": "https://www.seedance.tv/plugin",
   "repository": "https://github.com/seedance-tv/marketplace",
+  "keywords": [
+    "seedance",
+    "seedancetv",
+    "ai-video",
+    "ai-image",
+    "ai-audio",
+    "text-to-video",
+    "image-to-video",
+    "video-upscale",
+    "voice-change",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Seedance",
-    "shortDescription": "Images, videos and audio on your Seedance canvas",
-    "longDescription": "Create with Seedance without leaving Codex. Describe what you want, or start from a script or a reference image, and Codex builds it on your Seedance canvas: text-to-image and image editing, text-to-video and image-to-video across Seedance, Veo 3, Kling and other models, music, voiceover and sound, and multi-shot edits that cut your clips into one film. Codex tells you what each run costs in credits before it starts, waits for the results and shows them in the chat; the canvas stays open for you to keep editing on the website. Connect your Seedance account to begin.",
+    "shortDescription": "Generate images, videos, audio and edits",
+    "longDescription": "Create images, videos, audio and edited cuts with Seedance directly from Codex. Run single or batch generations across leading image models (GPT Image 2.6, Nano Banana, FLUX 3.1), video models (Seedance 2.5, Kling, Wan 3.0, HappyWan, FLUX 3.1 Video, MiniMax H3, Veo 3.1 Lite, OmniHuman 2.0 lip sync), and audio — speech, songs, instrumentals, and voice changing — plus 1080p/2K/4K video upscaling. Codex discovers current models and live prompt-writing skills from the server, quotes credit costs before running, uploads local files or web URLs as references, organizes assets in projects and folders, and composes multi-shot videos on your Seedance Canvas for free. Connect your Seedance account to begin.",
     "developerName": "Seedance",
     "category": "Creativity",
-    "capabilities": ["Read", "Write", "Interactive"],
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
     "brandColor": "#0D5CD3",
     "websiteURL": "https://www.seedance.tv",
+    "privacyPolicyURL": "https://www.seedance.tv/privacy-policy",
+    "termsOfServiceURL": "https://www.seedance.tv/terms-of-service",
     "logo": "./assets/seedance-icon.png",
     "composerIcon": "./assets/seedance-icon.png",
     "defaultPrompt": [
-      "Show my Seedance projects",
-      "Make an 8-second product video from this photo with Seedance",
-      "Write a 30-second story and turn it into a multi-shot video on my Seedance canvas"
-    ]
-  },
-  "mcpServers": "./.mcp.json"
+      "Check my Seedance credits and list available video models",
+      "Turn this local product photo into an 8-second vertical video with Seedance",
+      "Generate three ad shots with Seedance, add a voiceover, and compose them into one video"
+    ],
+    "supportURL": "https://www.seedance.tv/contact"
+  }
 }
