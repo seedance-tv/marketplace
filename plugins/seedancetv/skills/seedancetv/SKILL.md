@@ -2,17 +2,19 @@
 name: seedancetv
 description: >-
   Generate images, videos, audio, video upscales, voice changes and multi-shot
-  edits through the Seedance MCP server (`https://www.seedance.tv/mcp`). Use when the
-  user wants to create or edit visual or audio media with Seedance,
-  upload local reference files or URLs, estimate credit costs, organize media in
+  edits, or run remote cloud Linux sandbox processing (`sandbox_exec`), through
+  the Seedance MCP server (`https://www.seedance.tv/mcp`). Use when the user
+  wants to create or edit visual or audio media with Seedance, upload local
+  media or deliverable files or URLs, estimate credit costs, organize media in
   projects/folders, or assemble clips into a finished video.
 ---
 
 # Seedance in Codex
 
-Use the connected `seedancetv` MCP server (`https://www.seedance.tv/mcp`) for all remote
-generation, quoting, skill lookup, asset management and cloud composition. Do
-not hardcode model lists or prompt rules — read them live from the server.
+Use the connected `seedancetv` MCP server (`https://www.seedance.tv/mcp`) for
+all remote generation, quoting, skill lookup, asset management, cloud sandbox
+processing and cloud composition. Do not hardcode model lists or prompt rules —
+read them live from the server.
 
 ## 1. Discover Models and Live Skills First (Free)
 
@@ -30,16 +32,24 @@ not hardcode model lists or prompt rules — read them live from the server.
 
 ## 2. Upload Local Files or Import URLs
 
-- **Local files on disk (default in Codex):** call `media_upload` to get
-  presigned PUT URLs, upload each file with `curl -fSL -X PUT` using the
-  returned headers, then call `media_confirm` to obtain confirmed `media_id`s.
-  Do not call `media_upload_widget` when you can read the file locally.
-- **Public web URLs:** call `media_import_url` (HTTPS, up to 100 MB) and pass
-  the returned `media_id`. Never pass raw `https://` URLs inside
-  `params.medias[].value`, `upscale_video`, or `voice_change`.
+- **Local media files (image / video / audio, default in Codex):** call
+  `media_upload` to get presigned PUT URLs, upload each file with
+  `curl -fSL -X PUT` using the returned headers, then call `media_confirm` to
+  obtain confirmed `media_id`s usable as generation inputs. No artificial
+  file-size cap is enforced. Do not call `media_upload_widget` when you can
+  read the file locally.
+- **General deliverable files (`pdf`, `zip`, `tar`, `docx`, `csv`, code files,
+  and other whitelisted extensions):** use the same direct flow —
+  `media_upload` → `curl -fSL -X PUT` → `media_confirm(type: "file")` (or omit
+  `type` to infer from `media_id`) — to obtain a permanent download URL.
+  General files **cannot** be used as generation inputs, and
+  `media_upload_widget` does not accept them.
+- **Public web URLs:** call `media_import_url` (HTTPS, up to 100 MB,
+  image/video/audio) and pass the returned `media_id`. Never pass raw
+  `https://` URLs inside `params.medias[].value`, `upscale_video`, or
+  `voice_change`.
 - **Previous outputs:** reuse any completed generation `job_id` directly as a
   media `value`, `video_id`, or `audio_id`.
-- Only images (PNG/JPEG/WebP), video and audio can be uploaded.
 
 ## 3. Quote Credits and Respect Limits
 
@@ -66,7 +76,49 @@ Codex does not render interactive MCP Apps widgets, so single-item tools
 3. Once terminal, share the finished media URLs (and download them into the
    local workspace if the user asked for local files).
 
-## 5. Projects, Canvas Composition and Local Tools
+## 5. Cloud Linux Sandbox (`sandbox_exec`)
+
+- **Remote, not local:** `sandbox_exec` runs shell commands in a remote Seedance
+  cloud Linux sandbox — **not** the user's machine or Codex's local shell.
+  Never use it to inspect a local repository, install desktop software, or
+  operate on local user files (use Codex's own local tools for local files).
+- **Preinstalled toolchain:** `ffmpeg`/`ffprobe`, `ImageMagick`, `sox`,
+  `python3` (`Pillow`, `faster-whisper`), `node`/`npm`/`npx`, `sharp-cli`,
+  `Playwright` with headless Chromium, caption fonts (`Metropolis`,
+  `Montserrat`), `zip`/`unzip`, `git`, `curl`, and `jq`.
+- **When to use it:**
+  - Prefer **0-credit** `canvas_compose` for standard multi-shot video assembly
+    (clips, captions, voiceover, BGM/SFX).
+  - Use `sandbox_exec` for remote work not covered by dedicated MCP tools:
+    FFmpeg trim/transcode/overlay/audio mixing, frame extraction, caption
+    burn-in, Python scripting, and packaging deliverable archives.
+  - Workspace files in `/home/user` survive idle stops (idle-stops after 5 min;
+    snapshot kept for 24 hours). Processes and RAM do not persist. If a result
+    returns `sandbox_created: true`, re-`curl` any missing inputs.
+- **File transfer & visual inspection:**
+  - **In:** `curl` confirmed upload URLs or generation result URLs inside the
+    sandbox.
+  - **Out:** call `media_upload` **before** running the producing command,
+    append `curl -f -X PUT -H 'Content-Type: <content_type>' --upload-file <file> '<upload_url>'`
+    to that same command so the output uploads before exit, and call
+    `media_confirm` only after HTTP 200. (Client upload tools cannot read
+    sandbox paths.)
+  - **Inspect frames:** pass `image_paths` (up to 10 PNG/JPEG/WebP files under
+    `/home/user`, ≤512 KiB total) on a foreground command or completed `job_id`
+    poll to return images natively to the model without uploading.
+- **Execution, recovery & billing:**
+  - Sync wait caps at `timeout_seconds` (default 20s, max 22s); commands still
+    running automatically continue in the background and return `job_id`.
+  - For long renders, installs, or transcription, pass `background: true` and
+    poll with `sandbox_exec(job_id: ...)` (`tail_lines` / `kill: true`; up to
+    60 minutes). Never detach manually with `nohup`, `setsid`, or shell `&`.
+  - Billed at **0.15 credits/min** while open (rounded to whole credits on
+    stop; runs under 4 minutes round to **0 credits**).
+  - Ask the user before calling `recover_sandbox_id` (stops hung processes
+    while retaining `/home/user`; not a retry) or `restart: true` (wipes
+    `/home/user` and starts clean).
+
+## 6. Projects, Canvas Composition and Local Tools
 
 - Call `get_preferences` before the first generation without a destination.
   `auto_create_project` defaults to `false`: omit `folder_id` for standalone
@@ -75,6 +127,7 @@ Codex does not render interactive MCP Apps widgets, so single-item tools
   (`wait_seconds: 25`) → `canvas_open` **only** when assembling clips, images,
   voiceover, BGM or SFX into one edited video (rendering is **0 credits**).
 - If a live skill card mentions built-in Agent tools that do not exist on MCP
-  (such as frame extraction, audio slicing, or inspecting media), use local
-  Codex tools (e.g. `ffmpeg` / `ffprobe` or image viewing) and upload any
-  produced media with `media_upload` + `media_confirm`.
+  (such as frame extraction, audio slicing, or inspecting media), use
+  `sandbox_exec` for remote assets or local Codex tools (e.g. `ffmpeg` /
+  `ffprobe` or image viewing) for local files, and upload any produced files
+  with `media_upload` + `media_confirm`.
