@@ -1,7 +1,7 @@
 {
   "name": "seedancetv",
-  "version": "2.0.1",
-  "description": "Generate images, videos, audio, upscales and multi-shot edits with Seedance from Codex.",
+  "version": "2.1.0",
+  "description": "Generate images, videos, audio, upscales and multi-shot edits, and run cloud Linux sandbox media and file processing with Seedance from Codex.",
   "author": {
     "name": "Seedance",
     "email": "support@seedance.tv",
@@ -19,14 +19,16 @@
     "image-to-video",
     "video-upscale",
     "voice-change",
-    "mcp"
+    "mcp",
+    "sandbox",
+    "ffmpeg"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Seedance",
-    "shortDescription": "Generate images, videos, audio and edits",
-    "longDescription": "Create images, videos, audio and edited cuts with Seedance directly from Codex. Run single or batch generations across leading image models (GPT Image 2.6, Nano Banana, FLUX 3.1), video models (Seedance 2.5, Kling, Wan 3.0, HappyWan, FLUX 3.1 Video, MiniMax H3, Veo 3.1 Lite, OmniHuman 2.0 lip sync), and audio — speech, songs, instrumentals, and voice changing — plus 1080p/2K/4K video upscaling. Codex discovers current models and live prompt-writing skills from the server, quotes credit costs before running, uploads local files or web URLs as references, organizes assets in projects and folders, and composes multi-shot videos on your Seedance Canvas for free. Connect your Seedance account to begin.",
+    "shortDescription": "Generate images, videos, audio & sandbox edits",
+    "longDescription": "Create images, videos, audio and edited cuts with Seedance directly from Codex. Run single or batch generations across leading image models (GPT Image 2.6, Nano Banana, FLUX 3.1), video models (Seedance 2.5, Kling, Wan 3.0, HappyWan, FLUX 3.1 Video, MiniMax H3, Veo 3.1 Lite, OmniHuman 2.0 lip sync), and audio — speech, songs, instrumentals, and voice changing — plus 1080p/2K/4K video upscaling. Use the remote cloud Linux sandbox (sandbox_exec) with preinstalled FFmpeg, ImageMagick, Python, Playwright, caption fonts and packaging tools for custom post-production and file conversion, and transfer media or general deliverable files (PDF, ZIP, TAR, DOCX, CSV, code) via direct presigned uploads (media_upload / media_confirm) with no artificial file-size cap. Codex discovers current models and live prompt-writing skills from the server, quotes credit costs before running, organizes assets in projects and folders, and composes multi-shot videos on your Seedance Canvas for free. Connect your Seedance account to begin.",
     "developerName": "Seedance",
     "category": "Creativity",
     "capabilities": [
