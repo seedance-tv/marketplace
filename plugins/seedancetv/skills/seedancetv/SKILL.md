@@ -12,9 +12,9 @@ description: >-
 # Seedance in Codex
 
 Use the connected `seedancetv` MCP server (`https://www.seedance.tv/mcp`) for
-all remote generation, quoting, skill lookup, asset management, cloud sandbox
-processing and cloud composition. Do not hardcode model lists or prompt rules —
-read them live from the server.
+all remote generation, quoting, skill lookup, asset management, and cloud
+sandbox processing & multi-shot video editing. Do not hardcode model lists or
+prompt rules — read them live from the server.
 
 ## 1. Discover Models and Live Skills First (Free)
 
@@ -87,11 +87,10 @@ Codex does not render interactive MCP Apps widgets, so single-item tools
   `Playwright` with headless Chromium, caption fonts (`Metropolis`,
   `Montserrat`), `zip`/`unzip`, `git`, `curl`, and `jq`.
 - **When to use it:**
-  - Prefer **0-credit** `canvas_compose` for standard multi-shot video assembly
-    (clips, captions, voiceover, BGM/SFX).
-  - Use `sandbox_exec` for remote work not covered by dedicated MCP tools:
-    FFmpeg trim/transcode/overlay/audio mixing, frame extraction, caption
-    burn-in, Python scripting, and packaging deliverable archives.
+  - Use `sandbox_exec` for remote multi-shot video editing and post-production
+    (FFmpeg concat, transitions, trim, transcode, overlay, voiceover/BGM/SFX
+    mixing, caption burn-in), frame extraction, Python scripting, and packaging
+    deliverable archives not covered by dedicated MCP tools.
   - Workspace files in `/home/user` survive idle stops (idle-stops after 5 min;
     snapshot kept for 24 hours). Processes and RAM do not persist. If a result
     returns `sandbox_created: true`, re-`curl` any missing inputs.
@@ -118,14 +117,15 @@ Codex does not render interactive MCP Apps widgets, so single-item tools
     while retaining `/home/user`; not a retry) or `restart: true` (wipes
     `/home/user` and starts clean).
 
-## 6. Projects, Canvas Composition and Local Tools
+## 6. Projects, Multi-Shot Editing and Local Tools
 
 - Call `get_preferences` before the first generation without a destination.
   `auto_create_project` defaults to `false`: omit `folder_id` for standalone
   generation unless the user asks for a project or folder.
-- Use `canvas_import_assets` → `canvas_compose` → `canvas_composition_status`
-  (`wait_seconds: 25`) → `canvas_open` **only** when assembling clips, images,
-  voiceover, BGM or SFX into one edited video (rendering is **0 credits**).
+- For multi-shot video editing and post-production (assembling clips, images,
+  voiceover, BGM or SFX into one finished video), run FFmpeg in `sandbox_exec`
+  for remote assets — or use local Codex `ffmpeg` for local files — and deliver
+  produced files via `media_upload` + `media_confirm`.
 - If a live skill card mentions built-in Agent tools that do not exist on MCP
   (such as frame extraction, audio slicing, or inspecting media), use
   `sandbox_exec` for remote assets or local Codex tools (e.g. `ffmpeg` /
