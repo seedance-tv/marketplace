@@ -6,7 +6,7 @@ so you can generate images, videos, audio, upscales, voice changes, cloud sandbo
 
 | Install name | Display name | MCP server | Version |
 | --- | --- | --- | --- |
-| `seedancetv` | Seedance | `https://www.seedance.tv/mcp` | `2.1.1` |
+| `seedancetv` | Seedance | `https://www.seedance.tv/mcp` | `2.2.0` |
 
 The plugin connects to a remote Streamable HTTP MCP server over OAuth 2.1 (CIMD / Dynamic Client Registration + PKCE).
 It holds no client ID, API keys or local server: every user signs in with their own Seedance account.
@@ -19,9 +19,9 @@ It holds no client ID, API keys or local server: every user signs in with their 
 - **Live model & workflow skills** (`models_explore`, `get_skill`): Codex discovers current models, constraints and the site's live prompt-writing and multi-step production skills directly from the server.
 - **Quotes & batching** (`balance`, `transactions`, `estimate_*_cost`, `jobs_wait`): price any request before running, submit using `quote_ref`, and run up to 12 independent jobs in parallel.
 - **Local & web media intake** (`media_upload`, `media_confirm`, `media_import_url`, `show_medias`): upload local media and general deliverable files (`pdf`, `zip`, `tar`, `docx`, `csv`, code, etc.) directly via presigned PUT URLs with no artificial file-size cap, or import public HTTPS media URLs up to 100 MB.
-- **Cloud Linux sandbox** (`sandbox_exec`): run remote shell commands with preinstalled FFmpeg/ffprobe, ImageMagick, sox, Python (`Pillow`, `faster-whisper`), Node, Playwright and caption fonts for custom media post-production and file packaging, with background job polling, native frame inspection (`image_paths`), and direct presigned upload export (`0.15 credits/min`; runs under 4 minutes round to **0 credits**).
-- **Projects, folders & free Canvas composition** (`create_project`, folders/assets tools, `canvas_import_assets`, `canvas_compose`, `canvas_composition_status`, `canvas_open`): organize assets in projects and folders, and assemble multi-shot videos with voiceover, BGM and SFX on your Seedance Canvas at **0 credits**.
-- **Codex skill** (`plugins/seedancetv/skills/seedancetv`): lightweight adapter skill that guides Codex through live model/skill discovery, direct local media and file uploads, `jobs_wait` polling, cloud Linux sandbox (`sandbox_exec`), and Canvas workflows without duplicating static model docs.
+- **Cloud Linux sandbox & multi-shot editing** (`sandbox_exec`): run remote shell commands with preinstalled FFmpeg/ffprobe, ImageMagick, sox, Python (`Pillow`, `faster-whisper`), Node, Playwright and caption fonts for multi-shot video editing (clips, transitions, voiceover, BGM, SFX, captions), media post-production and file packaging, with background job polling, native frame inspection (`image_paths`), and direct presigned upload export (`0.15 credits/min`; runs under 4 minutes round to **0 credits**).
+- **Projects & folders** (`create_project`, `list_projects`, folders & project asset tools): organize generated assets and uploaded media in projects and folders.
+- **Codex skill** (`plugins/seedancetv/skills/seedancetv`): lightweight adapter skill that guides Codex through live model/skill discovery, direct local media and file uploads, `jobs_wait` polling, and cloud Linux sandbox (`sandbox_exec`) editing workflows without duplicating static model docs.
 
 ## Install
 
@@ -62,7 +62,7 @@ Ask in plain words, for example:
 - "Turn `./product.png` into an 8-second 9:16 video with a slow push-in using Seedance"
 - "Generate 4 variations of this sneaker hero shot, upscale the best clip to 4K, and compose a 15-second cut with voiceover and music"
 
-Only starting a generation or running the cloud sandbox spends credits (Canvas video composition is 0 credits; cloud sandbox usage is billed at 0.15 credits/min and runs under 4 minutes round to 0 credits). Codex checks prices before running,
+Only starting a generation or running the cloud sandbox spends credits (cloud sandbox usage is billed at 0.15 credits/min and runs under 4 minutes round to 0 credits). Codex checks prices before running,
 and failed runs are refunded automatically. You can view and revoke connected apps at [seedance.tv/connected-apps](https://www.seedance.tv/connected-apps), or from Codex's MCP connections list.
 
 ## Update
